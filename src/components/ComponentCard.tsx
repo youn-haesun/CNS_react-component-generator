@@ -11,10 +11,12 @@ interface ComponentCardProps {
 }
 
 type Tab = 'preview' | 'code';
+type Viewport = 'mobile' | 'tablet' | 'desktop';
 
 export function ComponentCard({ component, onRemove, onRegenerate, isLoading }: ComponentCardProps) {
   const [activeTab, setActiveTab] = useState<Tab>('preview');
   const [previewKey, setPreviewKey] = useState(0);
+  const [viewport, setViewport] = useState<Viewport>('desktop');
 
   return (
     <div className="component-card">
@@ -57,9 +59,34 @@ export function ComponentCard({ component, onRemove, onRegenerate, isLoading }: 
           코드
         </button>
       </div>
+      {activeTab === 'preview' && (
+        <div className="viewport-controls">
+          <button
+            className={`viewport-btn ${viewport === 'mobile' ? 'viewport-btn--active' : ''}`}
+            onClick={() => setViewport('mobile')}
+            title="모바일 뷰 (375px)"
+          >
+            📱 모바일
+          </button>
+          <button
+            className={`viewport-btn ${viewport === 'tablet' ? 'viewport-btn--active' : ''}`}
+            onClick={() => setViewport('tablet')}
+            title="태블릿 뷰 (768px)"
+          >
+            📱 태블릿
+          </button>
+          <button
+            className={`viewport-btn ${viewport === 'desktop' ? 'viewport-btn--active' : ''}`}
+            onClick={() => setViewport('desktop')}
+            title="데스크탑 뷰 (100%)"
+          >
+            🖥️ 데스크탑
+          </button>
+        </div>
+      )}
       <div className="card-content">
         {activeTab === 'preview' ? (
-          <LivePreview key={previewKey} code={component.code} />
+          <LivePreview key={previewKey} code={component.code} viewport={viewport} />
         ) : (
           <CodeView code={component.code} />
         )}
